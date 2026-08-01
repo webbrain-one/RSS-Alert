@@ -56,6 +56,10 @@ function initializeFeeds(){
 //Add a feed to the list of feeds we are monitoring
 function addFeed(feedURL){
     feedURL = feedURL.trim();
+    if (typeof google.feeds === 'undefined') {
+        setTimeout(function() { addFeed(feedURL); }, 1000);
+        return;
+    }
     RN.feeds.push(new google.feeds.Feed(feedURL));
     RN.feedURLs.push(feedURL);
     if(RN.feedURLs.length > 100000){
